@@ -1,0 +1,24 @@
+Total Revenue = SUM('cleaned_pharmacy_dataset'[TotalRevenueINR])
+
+Total Units Sold = SUM('cleaned_pharmacy_dataset'[UnitsSold])
+
+Total Transactions = DISTINCTCOUNT('cleaned_pharmacy_dataset'[TransactionID])
+
+Average Transaction Value =
+DIVIDE([Total Revenue], [Total Transactions], 0)
+
+Revenue Contribution % =
+DIVIDE(
+    [Total Revenue],
+    CALCULATE([Total Revenue], ALL('cleaned_pharmacy_dataset'[GenericStatus])),
+    0
+)
+
+Revenue Growth % =
+VAR PreviousDayRevenue =
+    CALCULATE(
+        [Total Revenue],
+        DATEADD('cleaned_pharmacy_dataset'[Date], -1, DAY)
+    )
+RETURN
+    DIVIDE([Total Revenue] - PreviousDayRevenue, PreviousDayRevenue)

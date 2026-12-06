@@ -1,0 +1,9 @@
+Metric,Value
+Total revenue (INR),54260
+Units sold,1165
+Transactions,10
+Average revenue per transaction (INR),5426
+First-to-last date revenue change (%),206.3374485596708
+Gross margin,Not calculable: unit cost missing
+Inventory priority,Cannot calculate reorder needs: stock-on-hand and reorder data missing
+Validation,10 rows; no missing values; no duplicates; revenue formula has 0 mismatches
